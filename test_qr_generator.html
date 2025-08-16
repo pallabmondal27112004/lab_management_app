@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Generator for Testing</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        input, button { padding: 10px; margin: 5px; }
+        #qrcode { margin: 20px 0; text-align: center; }
+        .sample { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>QR Code Generator for Scanner Testing</h1>
+        
+        <div>
+            <input type="text" id="rollNumber" placeholder="Enter roll number (e.g., BCA23-001)" style="width: 300px;">
+            <button onclick="generateQR()">Generate QR Code</button>
+        </div>
+        
+        <div id="qrcode"></div>
+        
+        <h3>Sample Roll Numbers to Test:</h3>
+        <div class="sample">
+            <strong>BCA23-001</strong> - Standard format
+            <button onclick="generateSample('BCA23-001')">Generate</button>
+        </div>
+        <div class="sample">
+            <strong>MCA24-015</strong> - Different course
+            <button onclick="generateSample('MCA24-015')">Generate</button>
+        </div>
+        <div class="sample">
+            <strong>ROLL:BCA23-002</strong> - With prefix
+            <button onclick="generateSample('ROLL:BCA23-002')">Generate</button>
+        </div>
+        <div class="sample">
+            <strong>{"roll":"BCA23-003"}</strong> - JSON format
+            <button onclick="generateSample('{\"roll\":\"BCA23-003\"}')">Generate</button>
+        </div>
+        <div class="sample">
+            <strong>TEST123</strong> - Simple test code
+            <button onclick="generateSample('TEST123')">Generate</button>
+        </div>
+    </div>
+
+    <script>
+        function generateQR() {
+            const rollNumber = document.getElementById('rollNumber').value;
+            if (rollNumber) {
+                createQRCode(rollNumber);
+            } else {
+                alert('Please enter a roll number');
+            }
+        }
+
+        function generateSample(text) {
+            document.getElementById('rollNumber').value = text;
+            createQRCode(text);
+        }
+
+        function createQRCode(text) {
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            
+            QRCode.toCanvas(text, { width: 300, height: 300 }, function (error, canvas) {
+                if (error) {
+                    console.error(error);
+                    qrContainer.innerHTML = '<p style="color: red;">Error generating QR code</p>';
+                } else {
+                    qrContainer.appendChild(canvas);
+                    qrContainer.innerHTML += `<p><strong>Generated QR for:</strong> ${text}</p>`;
+                }
+            });
+        }
+
+        // Generate a default QR code on page load
+        window.onload = function() {
+            generateSample('BCA23-001');
+        };
+    </script>
+</body>
+</html>
