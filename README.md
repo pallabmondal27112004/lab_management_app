@@ -1,7 +1,7 @@
 # Lab Assignment Assistant App
 
 A Flutter application for managing lab assignments with dynamic batch creation and ID card scanning functionality.
-
+<img width="7715" height="3398" alt="Image" src="https://github.com/user-attachments/assets/5b46435b-86bc-4e57-a2b4-e054200fce97" />
 ## Features
 
 ### 🎯 Dynamic Batch Management
